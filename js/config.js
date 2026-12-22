@@ -24,7 +24,7 @@ window.MPRO_CONFIG = {
   address: "부산시 연제구 고분로20번길 60",
 
   /* Google Forms 신청서 링크 (3단계에서 생성 후 입력) */
-  googleFormUrl: "",
+  googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSehlgDoenZRu8S5RiZ1VwG6GcmlK5D7wbtOD1E41wPeP3nlLg/viewform",
 
   /* 이메일 문의 기본 제목 (분야 선택 시 뒤에 분야명이 붙습니다) */
   mailSubjectDefault: "M PRO 제작 의뢰 문의"

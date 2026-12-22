@@ -165,6 +165,10 @@
       .filter(function (el) { return !!el; });
     if (!sections.length) return;
 
+    /* 맨 위 Hero 구간에서는 메뉴 강조를 해제한다 */
+    var hero = document.getElementById("hero");
+    if (hero) sections.unshift(hero);
+
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
@@ -234,6 +238,91 @@
     if (y) y.textContent = String(new Date().getFullYear());
   }
 
+  /* ---------- 현장 사진 갤러리 라이트박스 ---------- */
+  function initGallery() {
+    var grid = document.getElementById("galleryGrid");
+    var lightbox = document.getElementById("lightbox");
+    if (!grid || !lightbox) return;
+
+    var buttons = Array.prototype.slice.call(grid.querySelectorAll(".gallery-btn"));
+    if (!buttons.length) return;
+
+    var imgEl = document.getElementById("lightboxImg");
+    var titleEl = document.getElementById("lightboxTitle");
+    var descEl = document.getElementById("lightboxDesc");
+    var countEl = document.getElementById("lightboxCount");
+    var closeBtn = document.getElementById("lightboxClose");
+    var prevBtn = document.getElementById("lightboxPrev");
+    var nextBtn = document.getElementById("lightboxNext");
+    var current = 0;
+    var lastFocus = null;
+
+    function render(index) {
+      var btn = buttons[index];
+      if (!btn) return;
+      var img = btn.querySelector("img");
+      current = index;
+      if (img && imgEl) {
+        imgEl.src = img.getAttribute("src") || "";
+        imgEl.alt = img.getAttribute("alt") || "";
+      }
+      if (titleEl) titleEl.textContent = btn.getAttribute("data-gallery-title") || "";
+      if (descEl) descEl.textContent = btn.getAttribute("data-gallery-desc") || "";
+      if (countEl) countEl.textContent = (index + 1) + " / " + buttons.length;
+    }
+
+    function open(index) {
+      lastFocus = document.activeElement;
+      render(index);
+      lightbox.hidden = false;
+      document.body.classList.add("lightbox-open");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function close() {
+      lightbox.hidden = true;
+      document.body.classList.remove("lightbox-open");
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    }
+
+    function step(delta) {
+      if (lightbox.hidden) return;
+      render((current + delta + buttons.length) % buttons.length);
+    }
+
+    Array.prototype.forEach.call(buttons, function (btn, i) {
+      btn.addEventListener("click", function () { open(i); });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
+
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) close();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (lightbox.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "ArrowRight") step(1);
+    });
+
+    /* 모바일 좌우 스와이프 */
+    var touchX = null;
+    lightbox.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches.length === 1) touchX = e.touches[0].clientX;
+    }, { passive: true });
+    lightbox.addEventListener("touchend", function (e) {
+      if (touchX === null) return;
+      var t = e.changedTouches && e.changedTouches[0];
+      var dx = t ? t.clientX - touchX : 0;
+      touchX = null;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    });
+  }
+
   /* ---------- 시작 ---------- */
   function init() {
     applyFormConfig();
@@ -244,6 +333,7 @@
     initActiveNav();
     initReveal();
     initCountUp();
+    initGallery();
     initYear();
   }
 

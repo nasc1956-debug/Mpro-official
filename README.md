@@ -18,10 +18,16 @@ mpro/site/
 │   └── style.css       전체 스타일 (다크 네이비 · 스틸 블루 · 골드 테마 / 반응형)
 ├── js/
 │   ├── config.js       ★ 설정 파일 (연락처 · 블로그 · Google Form 링크)
-│   └── main.js         메뉴 · 스크롤 · 등장 효과 · 문의 링크 동작
+│   └── main.js         메뉴 · 스크롤 · 등장 효과 · 문의 링크 · 갤러리 라이트박스 동작
+├── media/
+│   ├── mpro-full-promo-web.mp4     대표 전체 홍보영상 (FHD 1920×1080, H.264+AAC, +faststart, 약 38.7MB)
+│   ├── mpro-full-promo-poster.jpg  대표 영상 포스터 (1600×900)
+│   ├── mpro-control-room-10s.mp4   조종실 지시·편집 현장 10초 클립 (FHD 1920×1080, 약 2.7MB)
+│   └── mpro-control-room-poster.jpg 조종실 클립 포스터 (1280×720)
 ├── assets/
 │   ├── favicon.svg     사이트 아이콘
-│   └── og-cover.png    SNS/OG 대표 이미지 (1200×630)
+│   ├── og-cover.png    SNS/OG 대표 이미지 (1200×630)
+│   └── gallery/        현장 사진 13장 — gallery-01~12.jpg (1600px 폭, JPG q82) + director-v4.jpg (1600×900, q84)
 ├── robots.txt          검색 로봇 안내 + sitemap 위치
 ├── sitemap.xml         검색엔진용 사이트맵
 ├── .gitignore
@@ -36,20 +42,22 @@ mpro/site/
 
 | # | 섹션 | 내용 |
 |---|---|---|
-| 00 | Header | 로고, 주요 메뉴 6개, `제작 의뢰` 버튼, 모바일 메뉴, 스크롤 진행선 |
+| 00 | Header | 로고, 주요 메뉴 7개(대표 영상 · 회사소개 · 사업분야 · 주요 프로젝트 · 현장 갤러리 · 보유 장비 · 블로그), `제작 의뢰` 버튼, 모바일 메뉴, 스크롤 진행선 |
 | 01 | Hero | 40여 년 조선해양 현장 기록 + AI 영상 콘텐츠 / CTA `제작 의뢰·문의하기`, `포트폴리오 보기` / 핵심 지표 패널 |
+| 01 | Film Showcase | **M PRO 공식 전체 홍보영상**(2분 48초 · FHD 1080p, `preload="metadata"` + `poster`) + **조종실 지시·편집 현장 10초 클립**(`AI콘텐츠 총괄국장 나승천` 캡션) |
 | 02 | About M PRO | 회사 소개, 핵심 사실 4개(1984 · 40+ · 6대 분야 · Offshore), 핵심 역량 4카드, 원스톱 제작 시스템 |
 | 03 | Business | 6대 사업 분야 카드(조선해양·플랜트 / 드론·항공 / AI 영상 / 타임랩스·다큐 / 방송·광고 / 사진 앨범·아카이브) — 카드별 `이 분야 문의하기` |
 | 04 | Projects & History | 1984 → 2027 타임라인. 2027년 우성 관광개발 프로젝트는 **`예정` 배지**와 각주로 예정 사업임을 명시 |
-| 05 | Equipment | 4K·8K 시네마 카메라, 대형 항공 드론, 지상파 방송용 스위처 시스템, 후반 제작·마스터링 |
-| 06 | Process | 문의·상담 → 기획·견적 → 촬영·AI 제작 → 검수·납품 4단계 |
-| 07 | FAQ | 자주 묻는 질문 6개 (접기/펼치기 + FAQPage 구조화 데이터 연동) |
-| 08 | Blog & Exhibition | M PRO 전시장 · 공식 네이버 블로그(`https://blog.naver.com/mprokr`) 연동 카드 |
-| 09 | Contact | `신청서 폼으로 접수` 흐름 3단계 + 문의 카드(신청서 폼 / 이메일 / 담당 / 이메일·블로그·주소) |
+| 05 | Field Gallery | 현장 사진 13컷 반응형 그리드(조선해양·FPSO·드론·해상풍력 12장 + 조종실 대표 컷) — 클릭 시 라이트박스 모달(←/→ 이동, Esc·배경 클릭 닫기, 모바일 스와이프) |
+| 06 | Equipment | 4K·8K 시네마 카메라, 대형 항공 드론, 지상파 방송용 스위처 시스템, 후반 제작·마스터링 |
+| 07 | Process | 문의·상담 → 기획·견적 → 촬영·AI 제작 → 검수·납품 4단계 |
+| 08 | FAQ | 자주 묻는 질문 6개 (접기/펼치기 + FAQPage 구조화 데이터 연동) |
+| 09 | Blog & Exhibition | M PRO 전시장 · 공식 네이버 블로그(`https://blog.naver.com/mprokr`) 연동 카드 |
+| 10 | Contact | `신청서 폼으로 접수` 흐름 3단계 + 문의 카드(신청서 폼 / 이메일 / 담당 / 이메일·블로그·주소) |
 | — | Footer | 사업 분야·바로가기 링크, 연락처, 개인정보 처리 안내 링크 |
 
 - SEO: title / description / keywords / canonical / Open Graph / Twitter Card
-- 구조화 데이터(JSON-LD): `Organization`, `WebSite`, `FAQPage`
+- 구조화 데이터(JSON-LD): `Organization`, `WebSite`, `FAQPage`, `VideoObject` 2건(대표 홍보영상·조종실 클립)
 - 접근성: 건너뛰기 링크, 시맨틱 태그, `aria-*`, 키보드 포커스, `prefers-reduced-motion` 대응, 이미지 대체 텍스트(장식 SVG는 `aria-hidden`)
 
 ---
@@ -131,6 +139,8 @@ window.MPRO_CONFIG = {
 | 사업 분야 카드 문구 | `index.html` 의 `#business` 섹션 |
 | 연혁·프로젝트 타임라인 | `index.html` 의 `#projects` 섹션 (`tl-item`) |
 | FAQ 질문·답변 | `index.html` 의 `#faq` 섹션 **+** `<head>` 의 JSON-LD `FAQPage` 동일 내용 |
+| 대표 영상·포스터·캡션 | `index.html` 의 `#film` 섹션 + `media/` 파일 |
+| 현장 사진·캡션 | `index.html` 의 `#gallery` 섹션 + `assets/gallery/` 파일 (`data-gallery-title`, `data-gallery-desc`, `alt`) |
 | 개인정보 처리 안내 | `privacy.html` |
 | 색상·타이포·간격 | `css/style.css` 상단 `:root` 변수 |
 
@@ -149,6 +159,15 @@ window.MPRO_CONFIG = {
 ---
 
 ## 8. 제작·검증 이력
+
+### v2 (2026-12-23) — 대표 영상·현장 갤러리 반영
+- `#film` 대표 영상 쇼케이스 섹션 추가: 전체 홍보영상 웹 최적화본(1920×1080, CRF 26, +faststart, 38.7MB) + 조종실 10초 클립(2.7MB), 각 `poster` 지정
+- `#gallery` 현장 사진 13컷 반응형 그리드 + 라이트박스 모달 추가 (`gallery-06.jpg`는 하단 서명 워터마크 제거를 위해 상단 기준 16:9 크롭)
+- 섹션 번호 재정렬(01~10), 배경 교차(`section-alt`) 재배치, 상단 메뉴 7개로 변경(제작 프로세스는 푸터 바로가기에 유지)
+- 미리보기: `downloads/mpro_site_v2_pc_preview.png`, `downloads/mpro_site_v2_mobile_preview.png`
+- 금지어 점검 0건, tracked 파일 최대 38.7MB(< 50MB)
+
+### v1 (2026-12-23) — 초기 제작
 
 - 제작일: 2026-12-23
 - 금지어 자동 점검(grep) 결과: **0건** (전화번호 조각, 특정 방송사 명칭, 타 브랜드·출판 관련 표현 전부 없음)

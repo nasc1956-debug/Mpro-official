@@ -27,7 +27,8 @@ mpro/site/
 ├── assets/
 │   ├── favicon.svg     사이트 아이콘
 │   ├── og-cover.png    SNS/OG 대표 이미지 (1200×630)
-│   └── gallery/        현장 사진 13장 — gallery-01~12.jpg (1600px 폭, JPG q82) + director-v4.jpg (1600×900, q84)
+│   ├── gallery/        현장 사진 14장 — gallery-01~12.jpg (1600px 폭, JPG q82) + gallery-13.jpg (1000×563, 블로그 영상 대표 장면) + director-v4.jpg (1600×900, q84)
+│   └── blog/           blog-mpro-pr.jpg — 블로그 「M PRO PR」 글 카드 썸네일 (1000×536)
 ├── robots.txt          검색 로봇 안내 + sitemap 위치
 ├── sitemap.xml         검색엔진용 사이트맵
 ├── .gitignore
@@ -48,11 +49,11 @@ mpro/site/
 | 02 | About M PRO | 회사 소개, 핵심 사실 4개(1984 · 40+ · 6대 분야 · Offshore), 핵심 역량 4카드, 원스톱 제작 시스템 |
 | 03 | Business | 6대 사업 분야 카드(조선해양·플랜트 / 드론·항공 / AI 영상 / 타임랩스·다큐 / 방송·광고 / 사진 앨범·아카이브) — 카드별 `이 분야 문의하기` |
 | 04 | Projects & History | 1984 → 2027 타임라인. 2027년 우성 관광개발 프로젝트는 **`예정` 배지**와 각주로 예정 사업임을 명시 |
-| 05 | Field Gallery | 현장 사진 13컷 반응형 그리드(조선해양·FPSO·드론·해상풍력 12장 + 조종실 대표 컷) — 클릭 시 라이트박스 모달(←/→ 이동, Esc·배경 클릭 닫기, 모바일 스와이프) |
+| 05 | Field Gallery | 현장 사진 14컷 반응형 그리드(조선해양·FPSO·드론·해상풍력 13장 + 조종실 대표 컷) — 클릭 시 라이트박스 모달(←/→ 이동, Esc·배경 클릭 닫기, 모바일 스와이프) |
 | 06 | Equipment | 4K·8K 시네마 카메라, 대형 항공 드론, 지상파 방송용 스위처 시스템, 후반 제작·마스터링 |
 | 07 | Process | 문의·상담 → 기획·견적 → 촬영·AI 제작 → 검수·납품 4단계 |
 | 08 | FAQ | 자주 묻는 질문 6개 (접기/펼치기 + FAQPage 구조화 데이터 연동) |
-| 09 | Blog & Exhibition | M PRO 전시장 · 공식 네이버 블로그(`https://blog.naver.com/mprokr`) 연동 카드 |
+| 09 | Blog & Exhibition | M PRO 전시장 · 공식 네이버 블로그(`https://blog.naver.com/mprokr`) 연동 카드 + **블로그 주요 기록** 6장 카드(대표 글 제목·분류·날짜·요약, 각 글 링크) |
 | 10 | Contact | `신청서 폼으로 접수` 흐름 3단계 + 문의 카드(신청서 폼 / 이메일 / 담당 / 이메일·블로그·주소) |
 | — | Footer | 사업 분야·바로가기 링크, 연락처, 개인정보 처리 안내 링크 |
 
@@ -141,6 +142,7 @@ window.MPRO_CONFIG = {
 | FAQ 질문·답변 | `index.html` 의 `#faq` 섹션 **+** `<head>` 의 JSON-LD `FAQPage` 동일 내용 |
 | 대표 영상·포스터·캡션 | `index.html` 의 `#film` 섹션 + `media/` 파일 |
 | 현장 사진·캡션 | `index.html` 의 `#gallery` 섹션 + `assets/gallery/` 파일 (`data-gallery-title`, `data-gallery-desc`, `alt`) |
+| 블로그 주요 기록 카드 | `index.html` 의 `#blog` 섹션 `.blog-archive-grid` + `assets/blog/` 파일 (제목·분류·날짜·요약·글 링크) |
 | 개인정보 처리 안내 | `privacy.html` |
 | 색상·타이포·간격 | `css/style.css` 상단 `:root` 변수 |
 
@@ -159,6 +161,13 @@ window.MPRO_CONFIG = {
 ---
 
 ## 8. 제작·검증 이력
+
+### v3 (2026-12-23) — 블로그 동기화 점검(신규 글 없음) · 블로그 주요 기록 카드 반영
+- `blog.naver.com/mprokr` 재점검: 전체 18개 글, 최신 「M PRO PR」(2026-09-17) — 06:39 점검과 동일(신규 글 0)
+- `#gallery`에 미사용 안전 사진 1컷 추가 → 현장 사진 14컷 (`gallery-13.jpg` = 블로그 「BW FPSO — 스틸컷팅에서 출항까지」 영상 대표 장면, 1000×563, 조선소 골리앗 크레인·건조 중 선체)
+- `#blog` 섹션 아래 **블로그 주요 기록** 카드 6장 추가(「M PRO PR」·「기상」·「항해」·「한화 인펙스 프로젝트」·「BW FPSO — 스틸컷팅에서 출항까지」·「JDN 풍력발전기 하부구조물」) — 각 카드는 해당 블로그 글로 새 창 이동
+- 금지어 점검 0건, PC 1280×800 · 모바일 390×844 가로 넘침 0 · 콘솔 오류 0
+- 미리보기: `downloads/mpro_blog_sync_pc.png`, `downloads/mpro_blog_sync_mobile.png`
 
 ### v2 (2026-12-23) — 대표 영상·현장 갤러리 반영
 - `#film` 대표 영상 쇼케이스 섹션 추가: 전체 홍보영상 웹 최적화본(1920×1080, CRF 26, +faststart, 38.7MB) + 조종실 10초 클립(2.7MB), 각 `poster` 지정

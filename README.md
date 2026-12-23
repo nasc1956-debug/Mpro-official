@@ -20,12 +20,14 @@ mpro/site/
 │   ├── config.js       ★ 설정 파일 (연락처 · 블로그 · Google Form 링크)
 │   └── main.js         메뉴 · 스크롤 · 등장 효과 · 문의 링크 · 갤러리 라이트박스 동작
 ├── media/
-│   ├── mpro-full-promo-web.mp4     대표 전체 홍보영상 (FHD 1920×1080, H.264+AAC, +faststart, 약 38.7MB)
-│   ├── mpro-full-promo-poster.jpg  대표 영상 포스터 (1600×900)
+│   ├── mpro-official-main-web.mp4  ★ 대표 메인 영상 — M PRO 공식 회사소개 홍보영상 (HD 1280×720, 3분 50초, H.264 CRF26+AAC 128k, +faststart, 약 42.5MB)
+│   ├── mpro-full-promo-web.mp4     보조 — M PRO AI 제작 홍보영상 (FHD 1920×1080, 약 38.7MB)
+│   ├── mpro-full-promo-poster.jpg  AI 제작 홍보영상 포스터 (1600×900)
 │   ├── mpro-control-room-10s.mp4   조종실 지시·편집 현장 10초 클립 (FHD 1920×1080, 약 2.7MB)
 │   └── mpro-control-room-poster.jpg 조종실 클립 포스터 (1280×720)
 ├── assets/
 │   ├── favicon.svg     사이트 아이콘
+│   ├── poster-official-main.jpg  대표 메인 영상 포스터 (1280×720, 00:05 해양플랜트 장면)
 │   ├── og-cover.png    SNS/OG 대표 이미지 (1200×630)
 │   ├── gallery/        현장 사진 14장 — gallery-01~12.jpg (1600px 폭, JPG q82) + gallery-13.jpg (1000×563, 블로그 영상 대표 장면) + director-v4.jpg (1600×900, q84)
 │   └── blog/           blog-mpro-pr.jpg — 블로그 「M PRO PR」 글 카드 썸네일 (1000×536)
@@ -45,7 +47,7 @@ mpro/site/
 |---|---|---|
 | 00 | Header | 로고, 주요 메뉴 7개(대표 영상 · 회사소개 · 사업분야 · 주요 프로젝트 · 현장 갤러리 · 보유 장비 · 블로그), `제작 의뢰` 버튼, 모바일 메뉴, 스크롤 진행선 |
 | 01 | Hero | 40여 년 조선해양 현장 기록 + AI 영상 콘텐츠 / CTA `제작 의뢰·문의하기`, `포트폴리오 보기` / 핵심 지표 패널 |
-| 01 | Film Showcase | **M PRO 공식 전체 홍보영상**(2분 48초 · FHD 1080p, `preload="metadata"` + `poster`) + **조종실 지시·편집 현장 10초 클립**(`AI콘텐츠 총괄국장 나승천` 캡션) |
+| 01 | Film Showcase | **[대표] M PRO 공식 회사소개 홍보영상**(3분 50초 · HD 720p, 전체 폭 배치 `film-card-featured`) + [보조] **M PRO AI 제작 홍보영상**(2분 48초 · FHD 1080p) + **조종실 지시·편집 현장 10초 클립** (`preload="metadata"` + `poster`) |
 | 02 | About M PRO | 회사 소개, 핵심 사실 4개(1984 · 40+ · 6대 분야 · Offshore), 핵심 역량 4카드, 원스톱 제작 시스템 |
 | 03 | Business | 6대 사업 분야 카드(조선해양·플랜트 / 드론·항공 / AI 영상 / 타임랩스·다큐 / 방송·광고 / 사진 앨범·아카이브) — 카드별 `이 분야 문의하기` |
 | 04 | Projects & History | 1984 → 2027 타임라인. 2027년 우성 관광개발 프로젝트는 **`예정` 배지**와 각주로 예정 사업임을 명시 |
@@ -58,7 +60,7 @@ mpro/site/
 | — | Footer | 사업 분야·바로가기 링크, 연락처, 개인정보 처리 안내 링크 |
 
 - SEO: title / description / keywords / canonical / Open Graph / Twitter Card
-- 구조화 데이터(JSON-LD): `Organization`, `WebSite`, `FAQPage`, `VideoObject` 2건(대표 홍보영상·조종실 클립)
+- 구조화 데이터(JSON-LD): `Organization`, `WebSite`, `FAQPage`, `VideoObject` 3건(공식 회사소개 홍보영상·AI 제작 홍보영상·조종실 클립)
 - 접근성: 건너뛰기 링크, 시맨틱 태그, `aria-*`, 키보드 포커스, `prefers-reduced-motion` 대응, 이미지 대체 텍스트(장식 SVG는 `aria-hidden`)
 
 ---

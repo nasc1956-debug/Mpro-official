@@ -1,4 +1,25 @@
+# M PRO (멀티프로페셔널) 공식 홈페이지 — 부산 영상제작·동영상촬영·드론촬영·AI영상제작·사진촬영
+# AI 검색 안내 파일: https://nasc1956-debug.github.io/Mpro-official/llms.txt
+
 User-agent: *
+Allow: /
+
+# AI 검색·학습 크롤러 허용 (ChatGPT·Perplexity·Gemini·Claude 등)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://nasc1956-debug.github.io/Mpro-official/sitemap.xml

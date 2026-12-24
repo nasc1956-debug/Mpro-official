@@ -1221,6 +1221,93 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-10px) rotat
   color: #B3C4D7;
 }
 
+/* ---------- 5 KEY SERVICES (핵심 검색 키워드) ---------- */
+.keyword-block { margin-bottom: clamp(36px, 4vw, 56px); }
+.keyword-head { max-width: 880px; margin-bottom: 24px; }
+.keyword-kicker {
+  font-family: var(--font-num);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+.keyword-title {
+  margin-top: 10px;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.keyword-title em { font-style: normal; color: var(--gold); }
+.keyword-lead {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.keyword-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.keyword-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: linear-gradient(165deg, rgba(23, 43, 72, 0.72), rgba(11, 22, 40, 0.66));
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.keyword-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-gold);
+}
+.keyword-num {
+  font-family: var(--font-num);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+.keyword-card strong {
+  margin-top: 8px;
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.keyword-en {
+  margin-top: 4px;
+  font-family: var(--font-num);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--steel-dim);
+}
+.keyword-card p {
+  flex: 1;
+  margin-top: 14px;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #AFC0D3;
+  word-break: keep-all;
+}
+.keyword-card a {
+  margin-top: 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-gold);
+}
+.keyword-card a:hover { color: var(--gold); }
+
 /* ---------- 07 BLOG ---------- */
 .blog-grid {
   display: grid;

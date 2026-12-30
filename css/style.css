@@ -1823,6 +1823,189 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-10px) rotat
   color: var(--muted-2);
 }
 
+/* ---------- 04 EXHIBITION & EVENT VIDEO ---------- */
+.event-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.event-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(175deg, #13243E 0%, #0F1D33 100%);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+.event-plan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(340px 180px at 100% 0%, rgba(212, 168, 83, 0.14), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.event-plan:hover {
+  transform: translateY(-5px);
+  border-color: var(--line-gold);
+  box-shadow: 0 30px 56px -30px rgba(0, 0, 0, 0.85);
+}
+.event-plan:hover::after { opacity: 1; }
+.event-plan.is-recommended {
+  border-color: rgba(212, 168, 83, 0.45);
+  background: linear-gradient(175deg, #1B2E4B 0%, #101F36 100%);
+  box-shadow: 0 24px 54px -32px rgba(212, 168, 83, 0.35);
+}
+.plan-badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--navy-900);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.plan-step {
+  font-family: var(--font-num);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--steel);
+}
+.plan-name {
+  margin-top: 6px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.plan-name span {
+  margin-left: 6px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.plan-price {
+  margin-top: 16px;
+  font-family: var(--font-num);
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--gold);
+}
+.plan-price small {
+  margin-left: 4px;
+  font-family: var(--font-kr);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.plan-desc {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #AEC0D3;
+}
+.plan-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.plan-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #C3D1E1;
+}
+.plan-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.plan-list li strong { color: var(--gold-light); font-weight: 600; }
+
+.event-common {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 24px;
+  padding: 16px 22px;
+  border: 1px solid var(--line-gold);
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, rgba(212, 168, 83, 0.09), rgba(13, 26, 46, 0.4));
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #C3D1E1;
+}
+.event-common strong { color: var(--gold-light); font-weight: 700; }
+
+.event-block { margin-top: clamp(44px, 5.5vw, 72px); }
+.event-block-title {
+  font-size: clamp(1.28rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.event-block-title em { font-style: normal; color: var(--gold); }
+.event-block-lead {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.event-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.event-uses { margin-top: 18px; }
+
+.event-apply { align-items: start; margin-top: clamp(48px, 6vw, 80px); }
+.event-apply-title {
+  font-size: clamp(1.28rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.event-apply-title em { font-style: normal; color: var(--gold); }
+.event-apply-lead {
+  margin-top: 12px;
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.event-apply-lead strong { color: var(--gold-light); font-weight: 600; }
+.event-apply .flow-item p a {
+  color: var(--gold-light);
+  border-bottom: 1px solid rgba(212, 168, 83, 0.3);
+}
+.event-apply .flow-item p a:hover { color: var(--gold); border-color: var(--gold); }
+
 /* ---------- Reveal animation ---------- */
 .js .reveal {
   opacity: 0;
@@ -1851,6 +2034,10 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-10px) rotat
 .service-grid .reveal:nth-child(n + 4) { transition-delay: 0.16s; }
 .service-grid .reveal:nth-child(5) { transition-delay: 0.24s; }
 .service-grid .reveal:nth-child(6) { transition-delay: 0.32s; }
+.event-plans .reveal:nth-child(2) { transition-delay: 0.08s; }
+.event-plans .reveal:nth-child(3) { transition-delay: 0.16s; }
+.event-points .reveal:nth-child(2) { transition-delay: 0.08s; }
+.event-points .reveal:nth-child(3) { transition-delay: 0.16s; }
 
 /* ---------- Legal / privacy page ---------- */
 .legal-page {
@@ -2284,6 +2471,11 @@ body.lightbox-open { overflow: hidden; }
 /* =========================================================
    RESPONSIVE
    ========================================================= */
+@media (max-width: 1280px) {
+  .main-nav ul { gap: 20px; }
+  .main-nav a { font-size: 0.9rem; }
+}
+
 @media (max-width: 1120px) {
   .strength-grid,
   .equip-grid,
@@ -2350,6 +2542,7 @@ body.lightbox-open { overflow: hidden; }
 
   .about-grid { grid-template-columns: 1fr; }
   .blog-grid { grid-template-columns: 1fr; }
+  .event-plans, .event-points { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
   .blog-card { max-width: 560px; }
 
@@ -2412,6 +2605,8 @@ body.lightbox-open { overflow: hidden; }
   .oneshop h3 { font-size: 1.05rem; }
 
   .service-card { padding: 26px 22px 22px; }
+  .event-plan { padding: 26px 22px 22px; }
+  .plan-badge { top: 20px; right: 20px; }
   .tl-card h3 { font-size: 1.12rem; }
 
   .blog-card { padding: 28px 24px 26px; }

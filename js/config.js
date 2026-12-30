@@ -19,7 +19,7 @@
 window.MPRO_CONFIG = {
   /* 브랜드·공개 연락처 (전화번호는 사용하지 않습니다) */
   brandName: "M PRO",
-  email: "nasc1956@naver.com",
+  email: "nasc1956@gmail.com",
   blogUrl: "https://blog.naver.com/mprokr",
   address: "부산시 연제구 고분로20번길 60",
 

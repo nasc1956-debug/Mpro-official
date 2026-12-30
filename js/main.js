@@ -10,7 +10,7 @@
   "use strict";
 
   var cfg = window.MPRO_CONFIG || {};
-  var EMAIL = cfg.email || "nasc1956@naver.com";
+  var EMAIL = cfg.email || "nasc1956@gmail.com";
   var FORM_URL = (cfg.googleFormUrl || "").trim();
   var MAIL_SUBJECT = cfg.mailSubjectDefault || "M PRO 제작 의뢰 문의";
   var selectedService = "";
